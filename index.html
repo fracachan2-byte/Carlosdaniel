@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carlos Daniel Sánchez - Tarotista Profesional. Encuentra claridad y guía en cada carta. Consultas personalizadas de tarot con años de experiencia.">
+    <meta name="keywords" content="tarot, tarotista, lectura de cartas, consulta espiritual, Carlos Daniel Sánchez">
+    <meta property="og:title" content="Carlos Daniel Sánchez - Tarot Profesional">
+    <meta property="og:description" content="Encuentra claridad y guía en cada carta, tu camino está por descubrir.">
+    <meta property="og:type" content="website">
+    <title>Carlos Daniel Sánchez - Tarot Profesional</title>
+    
+    <style>
+        /* ========== FUENTES Y RESET ========== */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #0a0e1a;
+            color: #e8d4b0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ========== HEADER Y NAVEGACIÓN ========== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #e8d4b0;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #d4af37;
+            transition: 0.3s;
+        }
+        
+        /* ========== HERO SECTION ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6rem 2rem 2rem;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f35 100%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, rgba(212, 175, 55, 0.3), transparent),
+                radial-gradient(2px 2px at 60% 70%, rgba(212, 175, 55, 0.2), transparent),
+                radial-gradient(1px 1px at 50% 50%, rgba(212, 175, 55, 0.2), transparent),
+                radial-gradient(1px 1px at 80% 10%, rgba(212, 175, 55, 0.3), transparent);
+            background-size: 200% 200%;
+            animation: stars 8s ease-in-out infinite;
+        }
+        
+        @keyframes stars {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 900px;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        .hero .tagline {
+            font-size: 1.5rem;
+            color: #e8d4b0;
+            margin-bottom: 2rem;
+            font-style: italic;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+            background: linear-gradient(135deg, #128C7E 0%, #075E54 100%);
+        }
+        
+        .cta-button::before {
+            content: '';
+            margin-right: 0;
+        }
+        
+        /* ========== SECCIÓN SOBRE MÍ ========== */
+        .about {
+            padding: 6rem 2rem;
+            background: #0f1420;
+            position: relative;
+        }
+        
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #d4af37;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '✦';
+            display: block;
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            color: #d4af37;
+        }
+        
+        .about-content {
+            text-align: center;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #c9b998;
+        }
+        
+        /* ========== SERVICIOS ========== */
+        .services {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f35 50%, #0a0e1a 100%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: rgba(15, 20, 32, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .service-card:hover::before {
+            left: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card h3 {
+            font-family: 'Cinzel', serif;
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            color: #c9b998;
+            font-size: 1.1rem;
+        }
+        
+        /* ========== SLOGANS ========== */
+        .slogans {
+            padding: 6rem 2rem;
+            background: #0f1420;
+            text-align: center;
+        }
+        
+        .slogan-item {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+            border-left: 3px solid #d4af37;
+            background: rgba(212, 175, 55, 0.05);
+        }
+        
+        .slogan-item p {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #e8d4b0;
+            line-height: 1.8;
+        }
+        
+        /* ========== CONTACTO ========== */
+        .contact {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f35 100%);
+        }
+        
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 1.2rem;
+            color: #c9b998;
+        }
+        
+        .contact-item i {
+            color: #d4af37;
+            font-size: 1.5rem;
+        }
+        
+        .whatsapp-link {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .whatsapp-link:hover {
+            color: #128C7E;
+            text-decoration: underline;
+        }
+        
+        /* ========== FOOTER ========== */
+        footer {
+            background: #0a0e1a;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        footer p {
+            color: #c9b998;
+            font-size: 1rem;
+        }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(10, 14, 26, 0.98);
+                width: 100%;
+                padding: 2rem;
+                transition: right 0.3s ease;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .logo {
+                height: 50px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ========== ANIMACIÓN DE SCROLL ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <a href="#inicio">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre Mí</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>CARLOS DANIEL SÁNCHEZ</h1>
+            <p class="tagline">Encuentra claridad y guía en cada carta, tu camino está por descubrir</p>
+            <a href="https://wa.me/584145301193?text=Hola%20Carlos%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20de%20tarot" target="_blank" class="cta-button">Agenda tu Consulta por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="about fade-in" id="sobre-mi">
+        <div class="container">
+            <h2 class="section-title">Sobre Mí</h2>
+            <div class="about-content">
+                <p>
+                    Carlos Daniel Sánchez es un tarotista profesional con años de experiencia guiando a personas en momentos de incertidumbre. Su enfoque único se basa en una lectura profunda y personalizada de las cartas, brindando claridad en decisiones cruciales, entendimiento en relaciones y orientación espiritual. Con discreción y empatía, Carlos ofrece un espacio seguro y confiable para que puedas descubrir tu verdad y avanzar con confianza hacia el futuro.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="services fade-in" id="servicios">
+        <div class="container">
+            <h2 class="section-title">Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🌙</div>
+                    <h3>Lectura de Tarot Personal</h3>
+                    <p>Consultas individuales profundas para encontrar respuestas a tus preguntas más importantes.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💕</div>
+                    <h3>Tarot del Amor</h3>
+                    <p>Orientación especializada en relaciones, amor y conexiones emocionales.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⭐</div>
+                    <h3>Guía Espiritual</h3>
+                    <p>Camino hacia tu propósito de vida y desarrollo personal a través del tarot.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔮</div>
+                    <h3>Lectura de Cartas Online</h3>
+                    <p>Consultas profesionales desde la comodidad de tu hogar con la misma calidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLOGANS ALTERNATIVOS -->
+    <section class="slogans fade-in">
+        <div class="container">
+            <h2 class="section-title">Filosofía</h2>
+            <div class="slogan-item">
+                <p>"Tarot con sabiduría: la respuesta que buscas, la guía que necesitas."</p>
+            </div>
+            <div class="slogan-item">
+                <p>"Conecta con tu verdad interior, toma decisiones con confianza."</p>
+            </div>
+            <div class="slogan-item">
+                <p>"Descubre las respuestas que el destino tiene para ti, de la mano de un experto."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="contact fade-in" id="contacto">
+        <div class="container">
+            <h2 class="section-title">Contacto</h2>
+            <div class="contact-content">
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: #c9b998;">
+                    Haz tu consulta hoy y da el primer paso hacia una vida más alineada con tu propósito.
+                </p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>WhatsApp:</span>
+                        <a href="https://wa.me/584145301193" target="_blank" class="whatsapp-link">
+                            +58 414-5301193
+                        </a>
+                    </div>
+                    <div class="contact-item">
+                        <span>Modalidad:</span>
+                        <span>Consultas presenciales y online</span>
+                    </div>
+                </div>
+                <a href="https://wa.me/584145301193?text=Hola%20Carlos%2C%20me%20gustar%C3%ADa%20agendar%20una%20consulta%20de%20tarot" target="_blank" class="cta-button" style="margin-top: 2rem;">Reservar Consulta</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Carlos Daniel Sánchez - Tarot Profesional. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Menú móvil toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Cerrar menú al hacer clic en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Animación de scroll para elementos fade-in
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Smooth scroll para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
